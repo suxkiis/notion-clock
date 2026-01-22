@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: serif;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    #greeting {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="greeting"></div>
+
+  <script>
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      let greeting = "";
+      
+      if (hour < 12) {
+        greeting = "Good morning, Suki!";
+      } else if (hour < 18) {
+        greeting = "Good afternoon, Suki!";
+      } else {
+        greeting = "Good evening, Suki!";
+      }
+      
+      document.getElementById("greeting").textContent = greeting;
+    }
+    
+    updateGreeting();
+    setInterval(updateGreeting, 60000); // Update every minute
+  </script>
+</body>
+</html>
